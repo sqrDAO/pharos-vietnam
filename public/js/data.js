@@ -8,9 +8,17 @@ window.PharosData = {
 
   // ---- METADATA ----
   meta: {
-    lastUpdated: "2026-11-22",
-    version: "2.1.25",
+    lastUpdated: "2026-11-29",
+    version: "2.1.26",
     sources: [
+      "https://x.com/pharos_network/status/2125565511065059512",
+      "https://x.com/pharos_network/status/2125741363996271002",
+      "https://x.com/pharos_network/status/2125984140612997319",
+      "https://x.com/pharos_network/status/2126473649897230472",
+      "https://x.com/pharos_eco/status/2125060108531146843",
+      "https://x.com/pharos_network/status/2127047442856398867",
+      "https://x.com/pharos_network/status/2127032357932953655",
+      "https://x.com/avalonfinance_/status/2125397045284688021",
       "https://cryptowisser.com/news/pharos-lets-pros-stakers-auto-compound-rewards-every-4-hours",
       "https://x.com/pharos_network/status/2124167201817285103",
       "https://x.com/pharos_network/status/2122978368744476707",
@@ -1349,6 +1357,86 @@ window.PharosData = {
 
   // ---- NEWS & ANNOUNCEMENTS ----
   news: [
+    {
+      id: "pharos-advent-calendar-road-to-christmas",
+      title: "Pharos Ra Mắt Chiến Dịch Advent Calendar - Road to Christmas",
+      category: "Thông Báo",
+      date: "2026-11-29",
+      summary: "Chiến dịch nhận quà NFT 24 ngày trên Pharos Pacific Mainnet từ 1 đến 24/12/2026, có bốc thăm quỹ thưởng ngày Giáng Sinh.",
+      content: "Pharos khởi động chiến dịch Advent Calendar - Road to Christmas trên Pharos Pacific Mainnet, kéo dài 24 ngày từ 1 đến 24/12/2026 với hoạt động nhận quà NFT. Theo thông báo ngày 29/11, phí nhận hằng ngày bắt đầu từ 2 PROS và tăng dần đến 13,5 PROS, 70% số tiền thu được đưa vào quỹ thưởng. Vào ngày Giáng Sinh, quỹ thưởng sẽ được bốc thăm cho tối đa 5 ví.",
+      link: "https://x.com/pharos_network/status/2127047442856398867",
+      source: "Pharos Network (X)"
+    },
+    {
+      id: "pharos-cap-nhat-he-sinh-thai-tuan-29-11",
+      title: "Cập Nhật Hệ Sinh Thái Pharos Tuần Này: Asseto, Faroo, Validator Và 8004scan",
+      category: "Cập Nhật",
+      date: "2026-11-29",
+      summary: "Bản cập nhật tuần nêu Asseto, stPROS của Faroo đạt 6 triệu $PROS stake, thảo luận validator, tác nhân nghiên cứu $PROS và các chiến dịch đối tác.",
+      content: "Bản cập nhật hằng tuần của Pharos gồm nội dung của Asseto về hạ tầng cho toàn bộ vòng đời trái phiếu token hóa tại Hồng Kông, stPROS của Faroo đạt 6 triệu $PROS được stake, các buổi thảo luận validator với InfStones, Nansen và LECCA Ventures, tác nhân nghiên cứu $PROS hoạt động trên 8004scan, chiến dịch Hyperliquid của TopNod và Great Escape Vault của ProsperTicker.",
+      link: "https://x.com/pharos_network/status/2127032357932953655",
+      source: "Pharos Network (X)"
+    },
+    {
+      id: "pharos-huong-dan-nha-phat-trien-native-staking",
+      title: "Pharos Phát Hành Hướng Dẫn Nhà Phát Triển Tích Hợp Native Staking",
+      category: "Nhà phát triển",
+      date: "2026-11-28",
+      summary: "Hướng dẫn dành cho nhà phát triển bao gồm kết nối hợp đồng, ủy quyền, phần thưởng, lãi kép và rút tiền.",
+      content: "Pharos phát hành bản hướng dẫn từng bước cho nhà phát triển muốn tích hợp Pharos Native Staking. Nội dung gồm cách kết nối hợp đồng, ủy quyền, nhận phần thưởng, tái đầu tư lãi kép và rút tiền; thời gian chờ rút là 84 epoch (khoảng 14 ngày). Tài liệu đầy đủ: docs.pharos.xyz/native-staking/developer-guide.",
+      link: "https://x.com/pharos_network/status/2126473649897230472",
+      source: "Pharos Network (X)"
+    },
+    {
+      id: "native-staking-workbench-ho-tro-macos",
+      title: "Native Staking Workbench Của Pharos Hỗ Trợ macOS",
+      category: "Cập Nhật",
+      date: "2026-11-26",
+      summary: "Native Staking Workbench trên Anvita Mate (v0.1.5) đã chính thức hỗ trợ macOS mới nhất.",
+      content: "Pharos Native Staking Workbench trên Anvita Mate phiên bản v0.1.5 hiện được hỗ trợ chính thức trên bản macOS mới nhất, giúp người dùng Mac tự động tái đầu tư (lãi kép) phần thưởng $PROS.",
+      link: "https://x.com/pharos_network/status/2125741363996271002",
+      source: "Pharos Network (X)"
+    },
+    {
+      id: "pharos-x-spaces-validator-infstones-nansen-lecca",
+      title: "Pharos Tổ Chức X Spaces Về Validator Cùng InfStones, Nansen Và LECCA Ventures",
+      category: "Thông Báo",
+      date: "2026-11-26",
+      summary: "Buổi X Spaces bàn về vận hành validator, bảo mật mạng lưới và trải nghiệm validator.",
+      content: "Pharos tổ chức buổi X Spaces lúc 13:00 UTC ngày 27/11 với InfStones, Nansen, LECCA Ventures và Head of DevRel của Pharos. Nội dung thảo luận xoay quanh vận hành validator, bảo mật mạng lưới và trải nghiệm của validator.",
+      link: "https://x.com/pharos_network/status/2125984140612997319",
+      source: "Pharos Network (X)"
+    },
+    {
+      id: "cpcashdao-tro-thanh-validator-pharos",
+      title: "CPcashDao Trở Thành Validator Của Pharos",
+      category: "Thông Báo",
+      date: "2026-11-25",
+      summary: "CPcashDao được công bố là validator của Pharos, tham gia xác thực giao dịch và đồng thuận mạng lưới.",
+      content: "Pharos thông báo CPcashDao gia nhập mạng lưới với vai trò validator. Đơn vị này sẽ xác thực giao dịch, tham gia cơ chế đồng thuận và góp phần hỗ trợ phi tập trung hóa mạng lưới.",
+      link: "https://x.com/pharos_network/status/2125565511065059512",
+      source: "Pharos Network (X)"
+    },
+    {
+      id: "avalon-labs-ngung-thi-truong-cho-vay-pharos",
+      title: "Avalon Labs Ngừng Dịch Vụ Thị Trường Cho Vay Trên Pharos",
+      category: "Thông Báo",
+      date: "2026-11-25",
+      summary: "Avalon Labs ngừng dịch vụ thị trường cho vay trên Pharos từ 08:00 UTC ngày 25/11/2026; người dùng nên đóng vị thế trước 08:00 UTC ngày 2/12/2026.",
+      content: "Avalon Labs thông báo ngừng cung cấp dịch vụ thị trường cho vay trên Pharos có hiệu lực từ 08:00 UTC ngày 25/11/2026. Người dùng được khuyến nghị đóng các vị thế trước 08:00 UTC ngày 2/12/2026.",
+      link: "https://x.com/avalonfinance_/status/2125397045284688021",
+      source: "Avalon Labs (X)"
+    },
+    {
+      id: "pros-research-agent-tren-8004scan",
+      title: "Tác Nhân Nghiên Cứu $PROS Có Mặt Trên 8004scan",
+      category: "Công Nghệ",
+      date: "2026-11-24",
+      summary: "Tác nhân nghiên cứu $PROS trên 8004scan, được alpharcapp hỗ trợ, đưa dữ liệu mạng lưới và token vào các công cụ AI.",
+      content: "Một tác nhân nghiên cứu $PROS mới trên 8004scan, được alpharcapp hỗ trợ, đưa dữ liệu nghiên cứu mạng lưới và token vào các công cụ AI như Codex và Claude, hỗ trợ tra cứu từ hợp đồng token đến các tuyến cross-chain.",
+      link: "https://x.com/pharos_eco/status/2125060108531146843",
+      source: "Pharos Ecosystem (X)"
+    },
     {
       id: "realfi-alliance-cap-nhat-asseto-centrifuge-circle-lifi",
       title: "Cập Nhật Hệ Sinh Thái RealFi Alliance: Asseto, Centrifuge, Circle Và LI.FI",
