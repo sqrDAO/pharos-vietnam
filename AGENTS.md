@@ -16,7 +16,7 @@ npm run preview    # Serve the built dist/ locally
 ```
 
 Tooling is [Vite](https://vite.dev) (multi-page static build). There is no lint
-or test step. Deployment is to Vercel (`vercel.json`; framework `vite`,
+step; the content pipeline has offline tests (`node --test scripts/content-pipeline.test.js`). Deployment is to Vercel (`vercel.json`; framework `vite`,
 output `dist/`).
 
 ## Architecture

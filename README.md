@@ -13,7 +13,8 @@ community: its technology, ecosystem, roadmap, guides, and news.
 - HTML5 (multi-page, static)
 - Vanilla JavaScript (ES6+) — no framework
 - CSS3 with a custom design-token system
-- Google Fonts: Inter (body) and Space Grotesk (headings) via CDN
+- PP Neue Montreal, self-hosted from `public/fonts/` (no third-party font requests)
+- Shared head, navbar and footer as Handlebars partials (`vite-plugin-handlebars`)
 - [Vite](https://vite.dev) for the dev server and production build
 - Deployed on [Vercel](https://vercel.com)
 
@@ -32,9 +33,11 @@ Other scripts:
 ```bash
 npm run build    # production build → dist/
 npm run preview  # serve the built dist/ locally
+npm run content:update  # run the weekly content updater locally (needs API keys, see below)
 ```
 
-There is no lint or test step.
+There is no lint step. The only tests cover the content pipeline (see
+[Weekly content research](#weekly-content-research)).
 
 ## Deployment
 
@@ -59,12 +62,16 @@ pharos-vietnam/
 ├── community.html      # Community resources
 ├── vite.config.js      # Vite multi-page config (declares each HTML entry)
 ├── vercel.json         # Vercel deployment config
+├── partials/           # Shared head, navbar, footer (Handlebars; per-page values in vite.config.js)
+├── scripts/            # Weekly content updater and its tests
 ├── css/
 │   └── style.css       # Design-token system + all components
 └── public/
+    ├── fonts/          # Self-hosted PP Neue Montreal
     └── js/             # Copied verbatim into the build (plain global scripts)
         ├── data.js     # All site content (window.PharosData)
         ├── ecosystem.js # Ecosystem filter & rendering logic
+        ├── news.js     # News grid and category filter
         └── main.js     # Navbar, mobile menu, animations, content rendering
 ```
 
