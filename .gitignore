@@ -37,3 +37,8 @@ has-changes.txt
 
 content-artifacts/
 .content-state/
+
+# Local env (keys for the content updater)
+.env
+.env.*
+!.env.example

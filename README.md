@@ -42,12 +42,22 @@ There is no lint step. The only tests cover the content pipeline (see
 ## Deployment
 
 Hosted on Vercel (framework preset `vite`, output `dist/`, configured in
-[`vercel.json`](./vercel.json)). Deploy from the repo root with the Vercel CLI:
+[`vercel.json`](./vercel.json)). The Vercel git integration deploys every push to
+`main` to production, and pull requests get preview deployments.
 
-```bash
-vercel          # preview deployment
-vercel --prod   # production deployment
-```
+## Environment variables
+
+Only the content updater (`npm run content:update` and the weekly workflow) needs
+them. Copy `.env.example` to `.env` for local runs; in GitHub Actions the keys are
+repository secrets.
+
+| Variable | Required | What it's for |
+|---|---|---|
+| `ANTHROPIC_API_KEY` | Yes | Claude research and Vietnamese write-up |
+| `XAI_API_KEY` | Yes | Grok searches of the Pharos X accounts |
+| `CLAUDE_MODEL` | No | Overrides the default Claude model |
+| `XAI_MODEL` | No | Overrides the default Grok model |
+| `CONTENT_LOOKBACK_DAYS` | No | Days to look back (default 28) |
 
 ## Project Structure
 
@@ -134,3 +144,7 @@ node --test scripts/content-pipeline.test.js
 ```
 
 These tests use simulated provider responses; they do not spend API credits.
+
+## License
+
+© sqrDAO. All rights reserved. No license is granted to reuse this code.
