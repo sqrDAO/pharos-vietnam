@@ -13,7 +13,8 @@ community: its technology, ecosystem, roadmap, guides, and news.
 - HTML5 (multi-page, static)
 - Vanilla JavaScript (ES6+) — no framework
 - CSS3 with a custom design-token system
-- Google Fonts: Inter (body) and Space Grotesk (headings) via CDN
+- PP Neue Montreal, self-hosted from `public/fonts/` (no third-party font requests)
+- Shared head, navbar and footer as Handlebars partials (`vite-plugin-handlebars`)
 - [Vite](https://vite.dev) for the dev server and production build
 - Deployed on [Vercel](https://vercel.com)
 
@@ -32,19 +33,31 @@ Other scripts:
 ```bash
 npm run build    # production build → dist/
 npm run preview  # serve the built dist/ locally
+npm run content:update  # run the weekly content updater locally (needs API keys, see below)
 ```
 
-There is no lint or test step.
+There is no lint step. The only tests cover the content pipeline (see
+[Weekly content research](#weekly-content-research)).
 
 ## Deployment
 
 Hosted on Vercel (framework preset `vite`, output `dist/`, configured in
-[`vercel.json`](./vercel.json)). Deploy from the repo root with the Vercel CLI:
+[`vercel.json`](./vercel.json)). The Vercel git integration deploys every push to
+`main` to production, and pull requests get preview deployments.
 
-```bash
-vercel          # preview deployment
-vercel --prod   # production deployment
-```
+## Environment variables
+
+Only the content updater (`npm run content:update` and the weekly workflow) needs
+them. Copy `.env.example` to `.env` for local runs; in GitHub Actions the keys are
+repository secrets.
+
+| Variable | Required | What it's for |
+|---|---|---|
+| `ANTHROPIC_API_KEY` | Yes | Claude research and Vietnamese write-up |
+| `XAI_API_KEY` | Yes | Grok searches of the Pharos X accounts |
+| `CLAUDE_MODEL` | No | Overrides the default Claude model |
+| `XAI_MODEL` | No | Overrides the default Grok model |
+| `CONTENT_LOOKBACK_DAYS` | No | Days to look back (default 28) |
 
 ## Project Structure
 
@@ -59,12 +72,16 @@ pharos-vietnam/
 ├── community.html      # Community resources
 ├── vite.config.js      # Vite multi-page config (declares each HTML entry)
 ├── vercel.json         # Vercel deployment config
+├── partials/           # Shared head, navbar, footer (Handlebars; per-page values in vite.config.js)
+├── scripts/            # Weekly content updater and its tests
 ├── css/
 │   └── style.css       # Design-token system + all components
 └── public/
+    ├── fonts/          # Self-hosted PP Neue Montreal
     └── js/             # Copied verbatim into the build (plain global scripts)
         ├── data.js     # All site content (window.PharosData)
         ├── ecosystem.js # Ecosystem filter & rendering logic
+        ├── news.js     # News grid and category filter
         └── main.js     # Navbar, mobile menu, animations, content rendering
 ```
 
@@ -127,3 +144,7 @@ node --test scripts/content-pipeline.test.js
 ```
 
 These tests use simulated provider responses; they do not spend API credits.
+
+## License
+
+MIT, see [LICENSE](./LICENSE). The license covers the code; Pharos Network names and logos belong to their owners, and the sqrDAO name and logos are not licensed for reuse.
