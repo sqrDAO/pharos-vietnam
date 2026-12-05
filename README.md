@@ -147,4 +147,4 @@ These tests use simulated provider responses; they do not spend API credits.
 
 ## License
 
-© sqrDAO. All rights reserved. No license is granted to reuse this code.
+MIT, see [LICENSE](./LICENSE). The license covers the code; Pharos Network names and logos belong to their owners, and the sqrDAO name and logos are not licensed for reuse.
