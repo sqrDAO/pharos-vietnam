@@ -1420,8 +1420,8 @@ window.PharosData = {
       title: "Pharos Thông Báo Validator AMA #2 Cùng Stakefish, Hinode Và ForestStaking",
       category: "Thông Báo",
       date: "2026-12-10",
-      summary: "Validator AMA #2 diễn ra lúc 21:00 SGT ngày 11/12 với stakefish, hinode_tech và ForestStaking, bàn về sự phát triển của validator trong hệ sinh thái Pharos.",
-      content: "Pharos thông báo tổ chức Validator AMA #2 vào lúc 21:00 SGT ngày 11/12. Buổi trò chuyện có sự tham gia của stakefish, hinode_tech và ForestStaking, tập trung thảo luận về sự phát triển của các validator trong hệ sinh thái Pharos.",
+      summary: "Validator AMA #2 diễn ra lúc 21:00 SGT ngày 11/12 với Stakefish, Hinode và ForestStaking, bàn về sự phát triển của validator trong hệ sinh thái Pharos.",
+      content: "Pharos thông báo tổ chức Validator AMA #2 vào lúc 21:00 SGT ngày 11/12. Buổi trò chuyện có sự tham gia của Stakefish, Hinode và ForestStaking, tập trung thảo luận về sự phát triển của các validator trong hệ sinh thái Pharos.",
       link: "https://x.com/pharos_network/status/2131011317033320873",
       source: "Pharos Network (X)"
     },
@@ -1441,7 +1441,7 @@ window.PharosData = {
       category: "Thông Báo",
       date: "2026-12-08",
       summary: "Re7 Labs USDC RWA Vault đã hoạt động trên Pharos, do Re7 Labs quản lý trên Morpho, dùng pRNH làm tài sản thế chấp và có 17.600 $wPROS ưu đãi qua Merkl.",
-      content: "Re7 Labs USDC RWA Vault đã chính thức hoạt động trên Pharos Mainnet, được Re7 Labs quản lý trên Morpho. Vault kết nối thanh khoản USDC với pRNH (Raffaello NYLIM HYB Vault trên R25Official) làm tài sản thế chấp, đại diện cho trái phiếu doanh nghiệp lợi suất cao của Mỹ được token hóa. Người cung cấp USDC nhận lãi cho vay và cùng chia sẻ 17.600 $wPROS ưu đãi phân phối qua Merkl.",
+      content: "Re7 Labs USDC RWA Vault đã chính thức hoạt động trên Pharos Mainnet, được Re7 Labs quản lý trên Morpho. Vault kết nối thanh khoản USDC với pRNH (Raffaello NYLIM HYB Vault trên R25) làm tài sản thế chấp, đại diện cho trái phiếu doanh nghiệp lợi suất cao của Mỹ được token hóa. Người cung cấp USDC nhận lãi cho vay và cùng chia sẻ 17.600 $wPROS ưu đãi phân phối qua Merkl.",
       link: "https://x.com/pharos_network/status/2130225915380834424",
       source: "Pharos Network (X)"
     },
