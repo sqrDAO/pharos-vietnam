@@ -8,9 +8,17 @@ window.PharosData = {
 
   // ---- METADATA ----
   meta: {
-    lastUpdated: "2026-11-29",
-    version: "2.1.26",
+    lastUpdated: "2026-12-14",
+    version: "2.1.27",
     sources: [
+      "https://x.com/pharos_network/status/2130225915380834424",
+      "https://x.com/pharos_network/status/2131011317033320873",
+      "https://x.com/pharos_network/status/2132105796272132463",
+      "https://x.com/pharos_network/status/2132302068623061297",
+      "https://x.com/pharos_eco/status/2132274276359451007",
+      "https://x.com/R25Official/status/2131283053943431658",
+      "https://x.com/R25Official/status/2131275461682737630",
+      "https://x.com/Farooxyz/status/2130960160734797960",
       "https://x.com/pharos_network/status/2125565511065059512",
       "https://x.com/pharos_network/status/2125741363996271002",
       "https://x.com/pharos_network/status/2125984140612997319",
@@ -1357,6 +1365,86 @@ window.PharosData = {
 
   // ---- NEWS & ANNOUNCEMENTS ----
   news: [
+    {
+      id: "pharos-realfi-tin-tuc-nganh-sec-visa-nydfs",
+      title: "Điểm Tin Ngành RealFi: SEC, Visa × Lithic Và NYDFS",
+      category: "Cập Nhật",
+      date: "2026-12-14",
+      summary: "Chuỗi tin của Pharos điểm khung SEC cho ví tự lưu ký, hợp tác Visa với Lithic cho thanh toán tác nhân AI và yêu cầu thông tin của NYDFS về AI tác nhân.",
+      content: "Pharos đăng chuỗi tổng hợp tin ngành RealFi, gồm khung quy định của SEC dành cho ví tự lưu ký, hợp tác giữa Visa và Lithic cho thanh toán của tác nhân AI, và yêu cầu thông tin (RFI) của Sở Dịch vụ Tài chính New York (DFS) về AI tác nhân trong dịch vụ tài chính.",
+      link: "https://x.com/pharos_network/status/2132302068623061297",
+      source: "Pharos Network (X)"
+    },
+    {
+      id: "native-staking-pros-validator-anseta-tren-pharos",
+      title: "Native Staking $PROS Với Validator Anseta Đã Hoạt Động Trên Pharos",
+      category: "Thông Báo",
+      date: "2026-12-14",
+      summary: "Người dùng có thể stake $PROS gốc qua validator của Anseta, thông qua Faroo hoặc Anvitamate, để bảo mật mạng và nhận phần thưởng.",
+      content: "Native staking cho $PROS nay đã khả dụng trên Pharos thông qua validator của Anseta. Người dùng có thể stake qua Faroo hoặc Anvitamate để góp phần bảo mật mạng lưới và nhận phần thưởng.",
+      link: "https://x.com/pharos_eco/status/2132274276359451007",
+      source: "Pharos Ecosystem (X)"
+    },
+    {
+      id: "pharos-cap-nhat-he-sinh-thai-tuan-13-12",
+      title: "Cập Nhật Hệ Sinh Thái Pharos Tuần Này: Re7 Labs, R25, Faroo Và ProsperTicker",
+      category: "Cập Nhật",
+      date: "2026-12-13",
+      summary: "Re7 Labs USDC Vault hoạt động trên Morpho, R25 có hai hợp tác mới, stPROS của Faroo đạt 7,67 triệu $PROS stake và ProsperTicker kết thúc Genesis Season Chương 1.",
+      content: "Bản cập nhật hằng tuần của Pharos nêu Re7 Labs USDC Vault đã hoạt động trên Morpho, cấp thanh khoản cho thị trường pRNH/USDC. R25 mở rộng hạ tầng chiến lược và tiếp cận thị trường qua hai hợp tác: R25 × Stove Protocol cho tiếp cận thị trường cổ phiếu Mỹ 23 giờ, và R25 × TopNod cho Allora Eagle Vault dùng chiến lược giao dịch AI có hệ thống của Allora Labs. stPROS của Faroo đạt 7,67 triệu $PROS được stake. TopNod gia hạn Ondo Perps Trading Competition S1, và ProsperTicker khép lại Genesis Season Chương 1.",
+      link: "https://x.com/pharos_network/status/2132105796272132463",
+      source: "Pharos Network (X)"
+    },
+    {
+      id: "r25-topnod-allora-eagle-vault-tren-pharos",
+      title: "R25 Tích Hợp Allora Eagle Vault Của TopNod Trên Pharos",
+      category: "Hợp Tác",
+      date: "2026-12-11",
+      summary: "R25 công bố tích hợp Allora Eagle Vault trên Pharos, do Allora Labs phát triển với hạ tầng RoboNetHQ, cho phép đăng ký và rút bằng USDC qua R25.",
+      content: "R25 thông báo tích hợp Allora Eagle Vault trên Pharos. Vault do Allora Labs phát triển với hạ tầng của RoboNetHQ, cho phép người dùng đăng ký và rút bằng USDC thông qua R25.",
+      link: "https://x.com/R25Official/status/2131283053943431658",
+      source: "R25 (X)"
+    },
+    {
+      id: "r25-studio-hop-tac-stove-protocol",
+      title: "R25 Studio Hợp Tác Với Stove Protocol Mang Thị Trường Cổ Phiếu Mỹ 23 Giờ Đến Pharos",
+      category: "Hợp Tác",
+      date: "2026-12-11",
+      summary: "R25 Studio hợp tác với Stove Protocol để mang quyền tiếp cận thị trường cổ phiếu Mỹ 23 giờ đến các curator trên Pharos.",
+      content: "R25 Studio đã hợp tác với Stove Protocol nhằm mang quyền tiếp cận thị trường cổ phiếu Mỹ hoạt động 23 giờ đến các curator trên Pharos.",
+      link: "https://x.com/R25Official/status/2131275461682737630",
+      source: "R25 (X)"
+    },
+    {
+      id: "pharos-validator-ama-2-stakefish-hinode-foreststaking",
+      title: "Pharos Thông Báo Validator AMA #2 Cùng Stakefish, Hinode Và ForestStaking",
+      category: "Thông Báo",
+      date: "2026-12-10",
+      summary: "Validator AMA #2 diễn ra lúc 21:00 SGT ngày 11/12 với Stakefish, Hinode và ForestStaking, bàn về sự phát triển của validator trong hệ sinh thái Pharos.",
+      content: "Pharos thông báo tổ chức Validator AMA #2 vào lúc 21:00 SGT ngày 11/12. Buổi trò chuyện có sự tham gia của Stakefish, Hinode và ForestStaking, tập trung thảo luận về sự phát triển của các validator trong hệ sinh thái Pharos.",
+      link: "https://x.com/pharos_network/status/2131011317033320873",
+      source: "Pharos Network (X)"
+    },
+    {
+      id: "faroo-stpros-cap-nhat-tang-truong-tien-ich",
+      title: "Faroo Cập Nhật Tăng Trưởng Và Tiện Ích Của stPROS",
+      category: "Cập Nhật",
+      date: "2026-12-10",
+      summary: "Faroo cho biết hơn 412 triệu $PROS (41% nguồn cung) đã được stake trên Pharos; stPROS có pool thanh khoản trên FaroSwap và dùng làm tài sản thế chấp trên Oku Trade.",
+      content: "Faroo báo cáo hơn 412 triệu $PROS, tương đương 41% nguồn cung, đã được stake trên mạng Pharos. stPROS hiện hỗ trợ các pool thanh khoản trên FaroSwap và có thể dùng làm tài sản thế chấp trên Oku Trade.",
+      link: "https://x.com/Farooxyz/status/2130960160734797960",
+      source: "Faroo (X)"
+    },
+    {
+      id: "re7-labs-usdc-rwa-vault-ra-mat-tren-pharos",
+      title: "Re7 Labs USDC RWA Vault Ra Mắt Trên Pharos Mainnet",
+      category: "Thông Báo",
+      date: "2026-12-08",
+      summary: "Re7 Labs USDC RWA Vault đã hoạt động trên Pharos, do Re7 Labs quản lý trên Morpho, dùng pRNH làm tài sản thế chấp và có 17.600 $wPROS ưu đãi qua Merkl.",
+      content: "Re7 Labs USDC RWA Vault đã chính thức hoạt động trên Pharos Mainnet, được Re7 Labs quản lý trên Morpho. Vault kết nối thanh khoản USDC với pRNH (Raffaello NYLIM HYB Vault trên R25) làm tài sản thế chấp, đại diện cho trái phiếu doanh nghiệp lợi suất cao của Mỹ được token hóa. Người cung cấp USDC nhận lãi cho vay và cùng chia sẻ 17.600 $wPROS ưu đãi phân phối qua Merkl.",
+      link: "https://x.com/pharos_network/status/2130225915380834424",
+      source: "Pharos Network (X)"
+    },
     {
       id: "pharos-advent-calendar-road-to-christmas",
       title: "Pharos Ra Mắt Chiến Dịch Advent Calendar - Road to Christmas",
