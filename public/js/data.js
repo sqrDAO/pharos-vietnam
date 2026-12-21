@@ -8,8 +8,8 @@ window.PharosData = {
 
   // ---- METADATA ----
   meta: {
-    lastUpdated: "2026-12-14",
-    version: "2.1.27",
+    lastUpdated: "2026-12-21",
+    version: "2.1.28",
     sources: [
       "https://x.com/pharos_network/status/2130225915380834424",
       "https://x.com/pharos_network/status/2131011317033320873",
@@ -143,6 +143,16 @@ window.PharosData = {
 
   // ---- ECOSYSTEM PROJECTS ----
   ecosystem: [
+    {
+      id: "silo-finance",
+      name: "Silo Finance",
+      category: "RWA / DeFi",
+      icon: "🏦",
+      description: "Giao thức cho vay được giới thiệu trên trang hệ sinh thái Pharos Port là \"thị trường tiền tệ cho mọi tài sản onchain\". Silo Finance là dApp đang hoạt động trong danh bạ hệ sinh thái chính thức của Pharos.",
+      tags: ["Cho vay", "DeFi", "Thị trường tiền tệ"],
+      website: "https://app.silo.finance/explore",
+      status: "Hoạt động"
+    },
     {
       id: "fireblocks",
       name: "Fireblocks",
