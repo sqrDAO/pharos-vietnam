@@ -135,7 +135,9 @@ Every run saves sanitized provider responses, candidates, conversion decisions,
 validation output, URL errors and a summary in `content-artifacts/`. Inspect the
 `content-research-*` Actions artifact and job summary when a run fails. Temporary
 API and URL failures are retried. Failed research or validation remains a failed
-job, even when valid partial content produces a build-verified review PR.
+job, even when valid partial content produces a build-verified review PR; the
+error names each step that failed. One search result without a usable URL or date
+is skipped and listed in the summary's decisions instead of failing its search.
 
 Run the offline regression suite with:
 

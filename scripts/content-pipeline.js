@@ -84,18 +84,78 @@ export function mergeByUrl(candidates) {
   return { merged: [...byUrl.values()], invalid };
 }
 
-/** Validate dated research candidates and assign stable IDs from their URLs. */
-export function parseCandidates(payload, from, to) {
+/**
+ * Validate dated research candidates and assign stable IDs from their URLs.
+ * With onReject, a bad candidate is reported and skipped so it can't discard the
+ * good ones beside it. Several candidates that are all bad still throw: that
+ * points at a broken response, not one weak result.
+ */
+export function parseCandidates(payload, from, to, onReject) {
   if (!payload || !Array.isArray(payload.candidates)) throw new Error('Research must return a candidates array');
-  return payload.candidates.map(c => {
-    if (!c || !validDate(c.date) || c.date < from || c.date > to ||
-      ![c.title, c.summary].every(v => typeof v === 'string' && v.trim())) throw new Error('Invalid or out-of-window research candidate');
-    const url = canonicalUrl(c.url);
-    const parsed = new URL(url);
-    if (parsed.hostname === 'x.com' && !/^\/[^/]+\/status\/\d+$/.test(parsed.pathname)) throw new Error('X candidates require a post URL');
-    if (parsed.hostname === 'vertexaisearch.cloud.google.com') throw new Error('Resolve grounding URLs before candidate conversion');
-    return { id: createHash('sha256').update(url).digest('hex').slice(0, 20), url, date: c.date, title: c.title, summary: c.summary };
+  const parsed = [];
+  const rejected = [];
+  for (const c of payload.candidates) {
+    try { parsed.push(parseCandidate(c, from, to)); }
+    catch (error) {
+      if (!onReject) throw error;
+      rejected.push([c, error]);
+    }
+  }
+  if (rejected.length > 1 && !parsed.length) throw new Error(`All ${rejected.length} candidates were invalid: ${rejected[0][1].message}`);
+  for (const [c, error] of rejected) onReject(c, error.message);
+  return parsed;
+}
+
+function parseCandidate(c, from, to) {
+  if (!c || !validDate(c.date) || c.date < from || c.date > to ||
+    ![c.title, c.summary].every(v => typeof v === 'string' && v.trim())) throw new Error('Invalid or out-of-window research candidate');
+  const url = canonicalUrl(c.url);
+  const parsed = new URL(url);
+  if (parsed.hostname === 'x.com' && !/^\/[^/]+\/status\/\d+$/.test(parsed.pathname)) throw new Error('X candidates require a post URL');
+  if (parsed.hostname === 'vertexaisearch.cloud.google.com') throw new Error('Resolve grounding URLs before candidate conversion');
+  return { id: createHash('sha256').update(url).digest('hex').slice(0, 20), url, date: c.date, title: c.title, summary: c.summary };
+}
+
+const STRING = { type: 'string' };
+/** Every property is required unless listed as optional; the API needs additionalProperties: false. */
+const objectSchema = (properties, optional = []) => ({
+  type: 'object', properties, additionalProperties: false,
+  required: Object.keys(properties).filter(k => !optional.includes(k)),
+});
+const newsItemSchema = categories => objectSchema({
+  id: STRING, title: STRING, category: { type: 'string', enum: categories }, date: STRING,
+  summary: STRING, content: STRING, link: STRING, source: STRING,
+});
+
+/** JSON schema for the news conversion: one include or explained exclude per candidate. */
+export function decisionsSchema(newsCategories) {
+  return objectSchema({ decisions: { type: 'array', items: { anyOf: [
+    objectSchema({ candidateId: STRING, action: { const: 'include' }, item: newsItemSchema(newsCategories) }),
+    objectSchema({ candidateId: STRING, action: { const: 'exclude' }, reason: { const: 'duplicate' }, duplicateOf: STRING }),
+    objectSchema({ candidateId: STRING, action: { const: 'exclude' }, reason: { const: 'out_of_scope' }, explanation: STRING }),
+  ] } } });
+}
+
+/** JSON schema for directory research; techSpecs may only use keys the site already has. */
+export function contentSchema(newsCategories, techKeys) {
+  return objectSchema({
+    news: { type: 'array', items: newsItemSchema(newsCategories) },
+    ecosystem: { type: 'array', items: objectSchema({
+      id: STRING, name: STRING, category: { type: 'string', enum: ECOSYSTEM_CATEGORIES }, icon: STRING,
+      description: STRING, tags: { type: 'array', items: STRING }, website: STRING, status: STRING,
+    }) },
+    techSpecs: objectSchema(Object.fromEntries(techKeys.map(k => [k, STRING])), techKeys),
+    sources: { type: 'array', items: STRING },
   });
+}
+
+/** One line naming each step that failed, for the job log. */
+export function describeErrors(errors) {
+  return errors.map(e => {
+    const step = [e.phase, e.name].filter(Boolean).join(' ') || 'other';
+    const reason = String(e.reason ?? 'unknown').split('\n')[0];
+    return `${step}: ${reason.length > 200 ? `${reason.slice(0, 200)}…` : reason}`;
+  }).join('; ');
 }
 
 /** Require one traceable decision per candidate without changing source or date. */
