@@ -8,9 +8,16 @@ window.PharosData = {
 
   // ---- METADATA ----
   meta: {
-    lastUpdated: "2026-12-21",
-    version: "2.1.28",
+    lastUpdated: "2026-12-22",
+    version: "2.1.29",
     sources: [
+      "https://tori.finance/",
+      "https://reservoir.xyz/",
+      "https://x.com/pharos_network/status/2130490139927589107",
+      "https://x.com/pharos_network/status/2133450117231591529",
+      "https://x.com/pharos_network/status/2133170380022153410",
+      "https://x.com/pharos_network/status/2132717298138177942",
+      "https://x.com/pharos_eco/status/2128500181792674273",
       "https://x.com/pharos_network/status/2130225915380834424",
       "https://x.com/pharos_network/status/2131011317033320873",
       "https://x.com/pharos_network/status/2132105796272132463",
@@ -143,6 +150,26 @@ window.PharosData = {
 
   // ---- ECOSYSTEM PROJECTS ----
   ecosystem: [
+    {
+      id: "tori-finance",
+      name: "Tori Finance",
+      category: "RWA / DeFi",
+      icon: "🏦",
+      description: "Tori Finance là sản phẩm stablecoin và lợi suất dành cho tổ chức, mang lợi suất cấp tổ chức lên on-chain. Dự án được liệt kê là dApp đang hoạt động trên Pharos.",
+      tags: ["Stablecoin", "Lợi suất", "DeFi"],
+      website: "https://tori.finance/",
+      status: "Hoạt động"
+    },
+    {
+      id: "reservoir",
+      name: "Reservoir",
+      category: "RWA / DeFi",
+      icon: "💧",
+      description: "Reservoir là giao thức stablecoin thế hệ mới, đóng vai trò hạ tầng DeFi và được liệt kê là dApp đang hoạt động trên Pharos.",
+      tags: ["Stablecoin", "Hạ tầng DeFi"],
+      website: "https://reservoir.xyz/",
+      status: "Hoạt động"
+    },
     {
       id: "silo-finance",
       name: "Silo Finance",
@@ -1375,6 +1402,56 @@ window.PharosData = {
 
   // ---- NEWS & ANNOUNCEMENTS ----
   news: [
+    {
+      id: "faroo-points-tich-hop-hoat-dong",
+      title: "Tích Hợp Điểm POINTS Trên Faroo Đã Hoạt Động",
+      category: "Cập Nhật",
+      date: "2026-12-17",
+      summary: "POINTS đã hoạt động trên Faroo, cho phép mỗi $PROS kiếm thêm phần thưởng.",
+      content: "Pharos thông báo POINTS đã chính thức hoạt động trên Faroo, giúp mỗi $PROS của người dùng có thể kiếm thêm điểm thưởng.",
+      link: "https://x.com/pharos_network/status/2133450117231591529",
+      source: "Pharos Network (X)"
+    },
+    {
+      id: "pharos-khao-sat-phan-hoi-cuoi-nam",
+      title: "Pharos Mở Khảo Sát Phản Hồi Cuối Năm Về Agents, RealFi Và Hệ Sinh Thái",
+      category: "Thông Báo",
+      date: "2026-12-16",
+      summary: "Khảo sát thu thập ý kiến về Agents, RealFi và hệ sinh thái Pharos, có 40 người thắng giải từ 20 đến 100 $PROS và 10 phần quà lưu niệm; kết thúc ngày 28/12.",
+      content: "Pharos đã mở khảo sát Year-End Feedback để thu thập phản hồi về Agents, RealFi và hệ sinh thái Pharos. Chương trình có 40 người thắng nhận từ 20 đến 100 $PROS và 10 người nhận quà lưu niệm. Khảo sát kết thúc vào ngày 28/12.",
+      link: "https://x.com/pharos_network/status/2133170380022153410",
+      source: "Pharos Network (X)"
+    },
+    {
+      id: "pharos-tong-ket-2026-tuan-2-cot-moc-mang-luoi",
+      title: "Pharos Tổng Kết 2026: Từ 1 Triệu Lên 10 Triệu Ví",
+      category: "Thông Báo",
+      date: "2026-12-15",
+      summary: "Pharos tăng từ 1 triệu lên 10 triệu ví và chuyển từ quy mô testnet sang tiện ích mainnet với tài sản thực trên các thị trường onchain.",
+      content: "Trong tuần thứ hai của chuỗi tổng kết 2026, Pharos cho biết mạng lưới đã tăng từ 1 triệu lên 10 triệu ví. Mạng chuyển từ quy mô testnet sang tiện ích mainnet, đưa tài sản thực vào hoạt động trên các thị trường onchain.",
+      link: "https://x.com/pharos_network/status/2132717298138177942",
+      source: "Pharos Network (X)"
+    },
+    {
+      id: "prnh-usdc-thi-truong-cho-vay-morpho-tren-pharos",
+      title: "Chi Tiết Thị Trường Cho Vay pRNH/USDC Trên Pharos",
+      category: "Cập Nhật",
+      date: "2026-12-09",
+      summary: "Thị trường pRNH/USDC trên Morpho cho phép người nắm giữ pRNH dùng làm tài sản thế chấp để vay USDC với LLTV 62,5%.",
+      content: "Thị trường pRNH/USDC trên Morpho cho phép người nắm giữ pRNH cung cấp tài sản thế chấp và vay USDC với LLTV 62,5%. Re7 USDC RWA Vault cung cấp thanh khoản cho thị trường này.",
+      link: "https://x.com/pharos_network/status/2130490139927589107",
+      source: "Pharos Network (X)"
+    },
+    {
+      id: "faroo-cap-nhat-tvl-staking-thanh-khoan-stpros",
+      title: "Faroo Cập Nhật TVL Staking Thanh Khoản: APY 7 Ngày Của stPROS Đạt 9,85%",
+      category: "Cập Nhật",
+      date: "2026-12-03",
+      summary: "Faroo ghi nhận khoảng 800K $PROS dòng vào mỗi tuần, tổng TVL 4,13 triệu USD và APY 7 ngày của stPROS là 9,85%.",
+      content: "Faroo báo cáo dòng vào hằng tuần khoảng 800K $PROS cho staking thanh khoản trên Pharos. Tổng TVL đạt 4,13 triệu USD và stPROS có APY 7 ngày là 9,85%.",
+      link: "https://x.com/pharos_eco/status/2128500181792674273",
+      source: "Pharos Ecosystem (X)"
+    },
     {
       id: "pharos-realfi-tin-tuc-nganh-sec-visa-nydfs",
       title: "Điểm Tin Ngành RealFi: SEC, Visa × Lithic Và NYDFS",
