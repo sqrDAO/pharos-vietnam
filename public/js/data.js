@@ -17,7 +17,6 @@ window.PharosData = {
       "https://x.com/pharos_network/status/2133450117231591529",
       "https://x.com/pharos_network/status/2133170380022153410",
       "https://x.com/pharos_network/status/2132717298138177942",
-      "https://x.com/pharos_eco/status/2128500181792674273",
       "https://x.com/pharos_network/status/2130225915380834424",
       "https://x.com/pharos_network/status/2131011317033320873",
       "https://x.com/pharos_network/status/2132105796272132463",
@@ -1441,16 +1440,6 @@ window.PharosData = {
       content: "Thị trường pRNH/USDC trên Morpho cho phép người nắm giữ pRNH cung cấp tài sản thế chấp và vay USDC với LLTV 62,5%. Re7 USDC RWA Vault cung cấp thanh khoản cho thị trường này.",
       link: "https://x.com/pharos_network/status/2130490139927589107",
       source: "Pharos Network (X)"
-    },
-    {
-      id: "faroo-cap-nhat-tvl-staking-thanh-khoan-stpros",
-      title: "Faroo Cập Nhật TVL Staking Thanh Khoản: APY 7 Ngày Của stPROS Đạt 9,85%",
-      category: "Cập Nhật",
-      date: "2026-12-03",
-      summary: "Faroo ghi nhận khoảng 800K $PROS dòng vào mỗi tuần, tổng TVL 4,13 triệu USD và APY 7 ngày của stPROS là 9,85%.",
-      content: "Faroo báo cáo dòng vào hằng tuần khoảng 800K $PROS cho staking thanh khoản trên Pharos. Tổng TVL đạt 4,13 triệu USD và stPROS có APY 7 ngày là 9,85%.",
-      link: "https://x.com/pharos_eco/status/2128500181792674273",
-      source: "Pharos Ecosystem (X)"
     },
     {
       id: "pharos-realfi-tin-tuc-nganh-sec-visa-nydfs",
