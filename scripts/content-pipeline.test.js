@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { ECOSYSTEM_CATEGORIES, canonicalUrl, coverageStart, findMetaCommentary, findSameEventFlags, isPharosHomepage, mergeByUrl, parseCandidates, reconcileDecisions, requestJson, splitReviewedOut } from './content-pipeline.js';
+import { ECOSYSTEM_CATEGORIES, canonicalUrl, contentSchema, coverageStart, decisionsSchema, describeErrors, findMetaCommentary, findSameEventFlags, isPharosHomepage, mergeByUrl, parseCandidates, reconcileDecisions, requestJson, splitReviewedOut } from './content-pipeline.js';
 
 const candidates = parseCandidates({ candidates: [
   { title: 'NGI+ launch', summary: 'Asseto brings NGI+ to Pharos', date: '2026-08-18', url: 'https://x.com/pharos_network/status/2089547853781967127' },
@@ -52,6 +52,38 @@ test('failed coverage survives beyond the normal window; invalid windows fail', 
 test('malformed research and impossible dates fail instead of claiming no updates', () => {
   assert.throws(() => parseCandidates({}, '2026-08-01', '2026-09-13'));
   assert.throws(() => parseCandidates({ candidates: [{ ...candidates[0], date: '2026-02-30' }] }, '2026-01-01', '2026-09-13'));
+});
+test('one bad candidate is skipped; a response with only bad ones fails', () => {
+  const [good] = candidates;
+  // The 20 Dec 2026 web search returned the account page instead of a post.
+  const bad = { title: 'Wrap-Up Week 2', summary: 'Cut-off snippet', date: '2026-08-20', url: 'https://x.com/pharos_network?_intent=follow' };
+  const parse = list => {
+    const rejected = [];
+    return { parsed: parseCandidates({ candidates: list }, '2026-08-16', '2026-09-06', (c, why) => rejected.push([c.url, why])), rejected };
+  };
+  const mixed = parse([bad, good]);
+  assert.deepEqual(mixed.parsed.map(c => c.id), [good.id]);
+  assert.deepEqual(mixed.rejected, [[bad.url, 'X candidates require a post URL']]);
+  assert.deepEqual(parse([bad]).parsed, []);
+  assert.throws(() => parse([bad, { ...good, date: 'last week' }]), /All 2 candidates were invalid/);
+});
+test('reply schemas close every object and offer each supported decision', () => {
+  const schemas = [decisionsSchema(['Thông Báo']), contentSchema(['Thông Báo'], ['vm', 'funding'])];
+  const walk = node => {
+    if (!node || typeof node !== 'object') return;
+    if (node.type === 'object') assert.equal(node.additionalProperties, false);
+    Object.values(node).forEach(walk);
+  };
+  schemas.forEach(walk);
+  const variants = schemas[0].properties.decisions.items.anyOf;
+  assert.deepEqual(variants.map(v => [v.properties.action.const, v.properties.reason?.const]), [['include', undefined], ['exclude', 'duplicate'], ['exclude', 'out_of_scope']]);
+  assert.deepEqual(schemas[1].properties.techSpecs.required, []);
+});
+test('the final error names each failed step on one line', () => {
+  assert.equal(describeErrors([
+    { phase: 'search', name: 'web', reason: 'timed out' },
+    { phase: 'conversion', reason: 'Could not parse Claude JSON\n---\n{"decisions":' },
+  ]), 'search web: timed out; conversion: Could not parse Claude JSON');
 });
 test('transient provider failures retry; authentication failures do not', async () => {
   let calls = 0;
@@ -139,6 +171,9 @@ globalThis.fetch = async (url, options = {}) => {
   }
   if (String(url).includes('api.anthropic.com')) {
     const request = JSON.parse(options.body); const prompt = request.messages[0].content;
+    // Conversion calls must ask the API to enforce their JSON; research calls can't.
+    const converts = /^(Write Vietnamese|Convert)/.test(prompt);
+    if (converts !== (request.output_config.format?.type === 'json_schema')) throw new Error('unexpected output format');
     const reply = (content, status = 200, stop_reason = 'end_turn') => new Response(JSON.stringify(status === 200
       ? {id:'msg_test',type:'message',role:'assistant',model:request.model,stop_reason,stop_details:stop_reason === 'refusal' ? {type:'refusal',category:'cyber'} : null,usage:{input_tokens:1,output_tokens:1},content}
       : {type:'error',error:{type:'authentication_error',message:'invalid x-api-key'}}), {status, headers:{'content-type':'application/json'}});
@@ -157,7 +192,7 @@ globalThis.fetch = async (url, options = {}) => {
     }
     if (prompt.startsWith('Collect') && (mode === 'claude-empty' || (mode === 'claude-empty-once' && !emptied++))) return reply(searched);
     let text;
-    if (prompt.startsWith('Collect')) text = JSON.stringify({candidates:mode === 'redirect' ? [...fixtures, {...fixtures[0],url:'https://vertexaisearch.cloud.google.com/grounding-api-redirect/broken'}] : mode === 'rediscover' ? fixtures : []});
+    if (prompt.startsWith('Collect')) text = JSON.stringify({candidates:mode === 'redirect' ? [...fixtures, {...fixtures[0],url:'https://vertexaisearch.cloud.google.com/grounding-api-redirect/broken'}] : mode === 'rediscover' ? fixtures : mode === 'account-url' ? [{...fixtures[0],url:'https://x.com/pharos_network?_intent=follow'}] : []});
     else if (prompt.startsWith('Write Vietnamese')) {
       const items = JSON.parse(prompt.split('Candidates: ')[1].split('\\nPrevious')[0]);
       text = JSON.stringify({decisions: mode === 'drop' ? [] : items.map(c => ({candidateId:c.id,action:'include',item:{id:c.id,title:c.title,summary:c.summary,content:c.summary,link:c.url,date:c.date,category:'Thông Báo',source:'Official announcement'}}))});
@@ -183,6 +218,8 @@ globalThis.fetch = async (url, options = {}) => {
       assert.equal(result.status, mode === 'success' ? 0 : 1, result.stderr);
       assert.equal(state().pending.length, 3, mode);
       assert.equal(summary().status, mode === 'success' ? 'completed_with_updates' : 'incomplete');
+      const failedStep = { drop: /ERROR: No update prepared.*conversion: /, 'x-failure': /ERROR: Partial update.*search pharos_eco: /, 'eco-failure': /ERROR: Partial update.*ecosystem: / }[mode];
+      if (failedStep) assert.match(result.stderr, failedStep);
       assert.equal(Boolean(state().lastCompletedDate), mode === 'success');
       assert.equal(readFileSync(join(root, 'has-changes.txt'), 'utf8').trim(), mode === 'drop' ? 'false' : 'true');
       const recovered = run('success');
@@ -199,12 +236,13 @@ globalThis.fetch = async (url, options = {}) => {
       assert.equal(summary().status, recovers ? 'completed_with_updates' : 'incomplete');
       assert.equal(summary().errors.some(e => e.reason === 'Claude returned empty content'), !recovers);
     }
-    for (const mode of ['legacy-search', 'paused', 'fetch-only', 'narration']) {
+    for (const mode of ['legacy-search', 'paused', 'fetch-only', 'narration', 'account-url']) {
       writeFileSync(join(root, 'public/js/data.js'), baseline);
       rmSync(join(root, '.content-state'), { recursive:true, force:true });
       const result = run(mode);
       assert.equal(result.status, 0, result.stderr);
       assert.equal(summary().status, 'completed_with_updates');
+      assert.equal(summary().decisions.some(d => d.reason === 'invalid_candidate' && d.search === 'web'), mode === 'account-url');
     }
     for (const mode of ['refusal']) {
       writeFileSync(join(root, 'public/js/data.js'), baseline);
