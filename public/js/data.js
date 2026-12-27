@@ -8,9 +8,14 @@ window.PharosData = {
 
   // ---- METADATA ----
   meta: {
-    lastUpdated: "2026-12-22",
-    version: "2.1.29",
+    lastUpdated: "2026-12-27",
+    version: "2.1.30",
     sources: [
+      "https://longbridge.com/en/topics/45993593",
+      "https://x.com/pharos_network/status/2135691935344194005",
+      "https://x.com/pharos_network/status/2135722352529011115",
+      "https://x.com/pharos_network/status/2135557359862952158",
+      "https://x.com/pharos_network/status/2135918408999047320",
       "https://tori.finance/",
       "https://reservoir.xyz/",
       "https://x.com/pharos_network/status/2130490139927589107",
@@ -1401,6 +1406,56 @@ window.PharosData = {
 
   // ---- NEWS & ANNOUNCEMENTS ----
   news: [
+    {
+      id: "axil-pot-apt-giai-doan-2-han-muc-40-trieu-usd",
+      title: "AXIL Mở Giai Đoạn 2 Cho Vault APT (Axil Pot) Trên Pharos, Hạn Mức 40 Triệu USD",
+      category: "Thông Báo",
+      date: "2026-12-24",
+      summary: "Ngày 23/12, AXIL mở giai đoạn hai của vault lợi suất USDC APT (Axil Pot) trên Pharos và nâng hạn mức lên 40 triệu USD; người gửi tối thiểu 100 USDC qua Binance Wallet cùng chia 100.000 USD phần thưởng PROS.",
+      content: "Ngày 23/12/2026, AXIL mở giai đoạn hai của vault lợi suất USDC APT (Axil Pot) triển khai trên Pharos và nâng hạn mức vault lên 40 triệu USD. Vault do AXIL quản lý, với hỗ trợ kỹ thuật từ R25, được phân phối chủ yếu qua Binance Wallet và cũng có thể truy cập qua TopNod Wallet. Đây là sản phẩm đầu tiên thuộc khái niệm Pocket Earn của Pharos, cho phép USDC nhàn rỗi trong ví tạo lợi suất từ tài sản thực mà không cần khóa vốn. Chiến dịch ưu đãi diễn ra từ 08:00 ngày 23/12/2026 đến 07:59 ngày 13/1/2027; người dùng gửi tối thiểu 100 USDC qua Binance Wallet sẽ chia nhau phần thưởng PROS trị giá 100.000 USD. Tài sản nền tảng gồm các khoản vay tiêu dùng giá trị nhỏ và khoản phải thu BNPL tại thị trường mới nổi, cùng các quỹ thị trường tiền tệ.",
+      link: "https://longbridge.com/en/topics/45993593",
+      source: "Foresight News / Longbridge"
+    },
+    {
+      id: "pocket-earn-apt-rut-usdc-trong-ngay",
+      title: "Pocket Earn: Vault APT Hỗ Trợ Rút USDC Trong Ngày Trên Pharos",
+      category: "Cập Nhật",
+      date: "2026-12-24",
+      summary: "Vault APT trong Pocket Earn cho phép rút USDC ngay trong ngày, trong giới hạn thanh khoản hằng ngày, trên Pharos.",
+      content: "Pharos nêu bật Pocket Earn đang vận hành: vault APT cho phép rút USDC trong cùng ngày, trong phạm vi giới hạn thanh khoản hằng ngày, trên mạng Pharos.",
+      link: "https://x.com/pharos_network/status/2135918408999047320",
+      source: "Pharos Network (X)"
+    },
+    {
+      id: "pharos-gioi-thieu-pocket-earn",
+      title: "Pharos Giới Thiệu Pocket Earn, Kết Nối USDC Nhàn Rỗi Với Lợi Suất Thực",
+      category: "Thông Báo",
+      date: "2026-12-23",
+      summary: "Pharos ra mắt Pocket Earn, cách tiếp cận onchain lấy cảm hứng từ Yu'e Bao, kết nối USDC nhàn rỗi với cơ hội lợi suất thực qua các ứng dụng hệ sinh thái.",
+      content: "Pharos ra mắt Pocket Earn, một cách tiếp cận onchain lấy cảm hứng từ Yu'e Bao, giúp kết nối USDC nhàn rỗi với các cơ hội lợi suất tài sản thực thông qua các ứng dụng trong hệ sinh thái. Vault đầu tiên là APT (Axil Pot), một vault tín dụng tư nhân USDC trên Pharos do Official_Axil quản lý và R25Official vận hành.",
+      link: "https://x.com/pharos_network/status/2135691935344194005",
+      source: "Pharos Network (X)"
+    },
+    {
+      id: "pocket-earn-creator-contest-axil-topnod",
+      title: "Pharos Công Bố Cuộc Thi Sáng Tạo Nội Dung Pocket Earn Cùng Axil Và TopNod",
+      category: "Thông Báo",
+      date: "2026-12-23",
+      summary: "Pharos hợp tác với Axil và TopNod tổ chức cuộc thi sáng tạo nội dung #PocketEarn từ 22 đến 31/12/2026 với tổng thưởng 5.000 USD.",
+      content: "Pharos công bố hợp tác với Official_Axil và Top_nod để tổ chức cuộc thi sáng tạo nội dung #PocketEarn. Cuộc thi diễn ra từ ngày 22 đến 31/12/2026, với tổng giá trị phần thưởng 5.000 USD.",
+      link: "https://x.com/pharos_network/status/2135722352529011115",
+      source: "Pharos Network (X)"
+    },
+    {
+      id: "rwa-season-vong-3-quy-thuong-binance-wallet",
+      title: "Binance Wallet Công Bố Quỹ Thưởng RWA Season Vòng 3 Cùng Axil, R25 Và Pharos",
+      category: "Thông Báo",
+      date: "2026-12-23",
+      summary: "Binance Wallet công bố các quỹ thưởng RWA Season Vòng 3 với sự tham gia của Official_Axil, R25Official và Pharos, bắt đầu từ ngày 23/12/2026.",
+      content: "Pharos chia sẻ thông báo từ Binance Wallet về các quỹ thưởng RWA Season Vòng 3, có sự tham gia của Official_Axil, R25Official và Pharos. Chương trình bắt đầu từ ngày 23/12/2026.",
+      link: "https://x.com/pharos_network/status/2135557359862952158",
+      source: "Pharos Network (X)"
+    },
     {
       id: "faroo-points-tich-hop-hoat-dong",
       title: "Tích Hợp Điểm POINTS Trên Faroo Đã Hoạt Động",
