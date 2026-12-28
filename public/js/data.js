@@ -1412,7 +1412,7 @@ window.PharosData = {
       category: "Thông Báo",
       date: "2026-12-24",
       summary: "Ngày 23/12, AXIL mở giai đoạn hai của vault lợi suất USDC APT (Axil Pot) trên Pharos và nâng hạn mức lên 40 triệu USD; người gửi tối thiểu 100 USDC qua Binance Wallet cùng chia 100.000 USD phần thưởng PROS.",
-      content: "Ngày 23/12/2026, AXIL mở giai đoạn hai của vault lợi suất USDC APT (Axil Pot) triển khai trên Pharos và nâng hạn mức vault lên 40 triệu USD. Vault do AXIL quản lý, với hỗ trợ kỹ thuật từ R25, được phân phối chủ yếu qua Binance Wallet và cũng có thể truy cập qua TopNod Wallet. Đây là sản phẩm đầu tiên thuộc khái niệm Pocket Earn của Pharos, cho phép USDC nhàn rỗi trong ví tạo lợi suất từ tài sản thực mà không cần khóa vốn. Chiến dịch ưu đãi diễn ra từ 08:00 ngày 23/12/2026 đến 07:59 ngày 13/1/2027; người dùng gửi tối thiểu 100 USDC qua Binance Wallet sẽ chia nhau phần thưởng PROS trị giá 100.000 USD. Tài sản nền tảng gồm các khoản vay tiêu dùng giá trị nhỏ và khoản phải thu BNPL tại thị trường mới nổi, cùng các quỹ thị trường tiền tệ.",
+      content: "Ngày 23/12/2026, AXIL mở giai đoạn hai của vault lợi suất USDC APT (Axil Pot) triển khai trên Pharos và nâng hạn mức vault lên 40 triệu USD. Vault do AXIL quản lý, với hỗ trợ kỹ thuật từ R25, được phân phối chủ yếu qua Binance Wallet và cũng có thể truy cập qua TopNod Wallet. Đây là sản phẩm đầu tiên thuộc khái niệm Pocket Earn của Pharos, cho phép USDC nhàn rỗi trong ví tạo lợi suất từ tài sản thực mà không cần khóa vốn. Chiến dịch ưu đãi diễn ra từ 07:00 ngày 23/12/2026 đến 06:59 ngày 13/01/2027 (giờ Việt Nam, UTC+7); người dùng gửi tối thiểu 100 USDC qua Binance Wallet sẽ chia nhau phần thưởng PROS trị giá 100.000 USD. Tài sản nền tảng gồm các khoản vay tiêu dùng giá trị nhỏ và khoản phải thu BNPL tại thị trường mới nổi, cùng các quỹ thị trường tiền tệ.",
       link: "https://longbridge.com/en/topics/45993593",
       source: "Foresight News / Longbridge"
     },
@@ -1432,7 +1432,7 @@ window.PharosData = {
       category: "Thông Báo",
       date: "2026-12-23",
       summary: "Pharos ra mắt Pocket Earn, cách tiếp cận onchain lấy cảm hứng từ Yu'e Bao, kết nối USDC nhàn rỗi với cơ hội lợi suất thực qua các ứng dụng hệ sinh thái.",
-      content: "Pharos ra mắt Pocket Earn, một cách tiếp cận onchain lấy cảm hứng từ Yu'e Bao, giúp kết nối USDC nhàn rỗi với các cơ hội lợi suất tài sản thực thông qua các ứng dụng trong hệ sinh thái. Vault đầu tiên là APT (Axil Pot), một vault tín dụng tư nhân USDC trên Pharos do Official_Axil quản lý và R25Official vận hành.",
+      content: "Pharos ra mắt Pocket Earn, một cách tiếp cận onchain lấy cảm hứng từ Yu'e Bao, giúp kết nối USDC nhàn rỗi với các cơ hội lợi suất tài sản thực thông qua các ứng dụng trong hệ sinh thái. Vault đầu tiên là APT (Axil Pot), một vault tín dụng tư nhân USDC trên Pharos do Axil quản lý, với sự hỗ trợ kỹ thuật từ R25.",
       link: "https://x.com/pharos_network/status/2135691935344194005",
       source: "Pharos Network (X)"
     },
